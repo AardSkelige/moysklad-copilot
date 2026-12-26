@@ -87,6 +87,10 @@ except ValueError:
 STOCK_ALERT_SKIP_FOLDERS = ('Готовая продукция',)
 
 
+INSIGHT_REPORT_URL = os.getenv('INSIGHT_REPORT_URL', '')
+INSIGHT_REPORT_KEY = os.getenv('INSIGHT_REPORT_KEY', '')
+
+
 def validate_config():
     errors = []
 
