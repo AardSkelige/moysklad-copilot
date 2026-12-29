@@ -1,7 +1,7 @@
 import enum
 
 from sqlalchemy import (
-    Column, DateTime, Integer, String, Boolean, Text, Enum as SAEnum, UniqueConstraint
+    BigInteger, Column, DateTime, Integer, String, Boolean, Text, Enum as SAEnum, UniqueConstraint
 )
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 from sqlalchemy.orm import declarative_base
@@ -102,6 +102,13 @@ class CommentReviewSeen(Base):
     shown_count = Column(Integer, nullable=False, default=0)
     state_hash = Column(String, nullable=False, default='')
     last_shown_at = Column(DateTime, nullable=False)
+
+
+class OzonChannelCursor(Base):
+    __tablename__ = 'ozon_channel_cursors'
+
+    chat_id = Column(String, primary_key=True)
+    message_id = Column(BigInteger, nullable=False)
 
 
 class AuditMute(Base):

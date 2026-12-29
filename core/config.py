@@ -87,6 +87,15 @@ except ValueError:
 STOCK_ALERT_SKIP_FOLDERS = ('Готовая продукция',)
 
 
+OZON_CLIENT_ID = os.getenv('OZON_CLIENT_ID', '')
+OZON_API_KEY = os.getenv('OZON_API_KEY', '')
+OZON_REMOVAL_RECIPIENT_ID = int(os.getenv('OZON_REMOVAL_RECIPIENT_ID') or 0)
+OZON_REMOVALS_MISSING = [name for name, value in (
+    ('OZON_CLIENT_ID', OZON_CLIENT_ID),
+    ('OZON_API_KEY', OZON_API_KEY),
+    ('OZON_REMOVAL_RECIPIENT_ID', OZON_REMOVAL_RECIPIENT_ID),
+) if not value]
+
 INSIGHT_REPORT_URL = os.getenv('INSIGHT_REPORT_URL', '')
 INSIGHT_REPORT_KEY = os.getenv('INSIGHT_REPORT_KEY', '')
 
@@ -122,6 +131,7 @@ def validate_config():
         )
     else:
         logger.info("Аудит учёта отключён (AUDIT_ENABLED=false или нет MOYSKLAD_TOKEN)")
+    logger.info(f"Уведомления OZON о вывозе: {'не настроены, нет ' + ', '.join(OZON_REMOVALS_MISSING) if OZON_REMOVALS_MISSING else 'включены'}")
     for problem in STOCK_ALERT_BAD_SETTINGS:
         logger.warning(problem)
     if STOCK_ALERT_RECIPIENT_IDS:

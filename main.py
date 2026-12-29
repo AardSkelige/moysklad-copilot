@@ -68,6 +68,10 @@ async def main():
         from services.stock_alerts import setup_stock_alerts
         setup_stock_alerts(bot)
 
+    if config.INSIGHT_REPORT_URL or not config.OZON_REMOVALS_MISSING:
+        from services.ozon_removals import setup_ozon_removals
+        setup_ozon_removals(bot)
+
     await setup_bot_commands(bot)
 
     logger.info("Бот запущен и готов к работе!")
